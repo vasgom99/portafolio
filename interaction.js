@@ -121,7 +121,7 @@
     });
     filterButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === category)));
     document.querySelector('.project-gallery').hidden = !document.querySelector('.project-gallery [data-project]:not([hidden])');
-    document.querySelector('.project-count').textContent = `${count} ${count === 1 ? 'proyecto' : 'proyectos'} · ${category === 'all' ? 'Distintas formas de resolver problemas' : filterButtons.find(button => button.dataset.filter === category).textContent}`;
+    document.querySelector('.project-count').textContent = `${count} ${count === 1 ? 'proyecto' : 'proyectos'} · ${category === 'all' ? 'Web, Android, escritorio e IoT' : filterButtons.find(button => button.dataset.filter === category).textContent}`;
     requestScrollUpdate();
   }
   filterButtons.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.filter)));
@@ -138,7 +138,7 @@
     try {
       if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText('vasquezmoises62@gmail.com');
-      status.textContent = 'Correo copiado. ¡Hablemos de tu idea!';
+      status.textContent = 'Correo copiado.';
     } catch {
       status.textContent = 'Selecciona el correo de arriba para copiarlo o haz clic para escribir.';
     }
